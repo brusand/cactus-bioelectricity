@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌵 Cactus Monitor - Dashboard</title>
+    
+    <!-- Plotly.js pour graphiques -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    
+    <!-- Socket.IO pour temps réel -->
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Style personnalisé -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-dark bg-success">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="fas fa-seedling"></i> Cactus Bioelectricity Monitor
+            </span>
+            <span class="badge bg-light text-dark" id="status-badge">
+                <i class="fas fa-circle text-danger"></i> Déconnecté
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-3">
+        <!-- Statistiques temps réel -->
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <h6 class="text-muted">
+                            <i class="fas fa-bolt"></i> Voltage Actuel
+                        </h6>
+                        <h3 id="current-voltage">--.---- V</h3>
+                        <small class="text-muted" id="voltage-time">--:--:--</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <h6 class="text-muted">
+                            <i class="fas fa-minus"></i> Baseline
+                        </h6>
+                        <h3 id="baseline-value">--.---- V</h3>
+                        <small class="text-muted">Référence</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <h6 class="text-muted">
+                            <i class="fas fa-wave-square"></i> Événements
+                        </h6>
+                        <h3 id="events-count">0</h3>
+                        <small class="text-muted">Total détectés</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <h6 class="text-muted">
+                            <i class="fas fa-clock"></i> Dernier Événement
+                        </h6>
+                        <h3 id="last-event-type">-</h3>
+                        <small class="text-muted" id="last-event-time">--:--:--</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique principal -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i> Signal Bioélectrique en Temps Réel
+                    </div>
+                    <div class="card-body">
+                        <div id="signal-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Événements et Logs -->
+        <div class="row">
+            <!-- Événements récents -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-list"></i> Événements Récents
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                            <table class="table table-sm table-striped">
+                                <thead class="sticky-top bg-white">
+                                    <tr>
+                                        <th>Heure</th>
+                                        <th>Type</th>
+                                        <th>Amplitude</th>
+                                        <th>Durée</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="events-table">
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted">
+                                            <i class="fas fa-hourglass-half"></i> En attente d'événements...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs système -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-terminal"></i> Logs Système
+                    </div>
+                    <div class="card-body">
+                        <div class="log-container" id="logs-container">
+                            <div class="log-entry text-muted">
+                                <i class="fas fa-circle-notch fa-spin"></i> Connexion en cours...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Dashboard JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

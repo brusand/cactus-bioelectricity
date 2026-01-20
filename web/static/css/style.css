@@ -1,0 +1,137 @@
+/* Cactus Monitor - Styles */
+
+:root {
+    --primary: #2ECC71;
+    --secondary: #27AE60;
+    --accent: #F39C12;
+    --danger: #E74C3C;
+    --dark: #2C3E50;
+    --light: #ECF0F1;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stats-card {
+    border-left: 4px solid var(--primary);
+    transition: transform 0.2s;
+}
+
+.stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.stats-card h3 {
+    color: var(--primary);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: white;
+    border-bottom: 2px solid var(--primary);
+    font-weight: 600;
+}
+
+#signal-chart {
+    height: 400px;
+}
+
+.log-container {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    padding: 15px;
+    border-radius: 5px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    padding: 5px 0;
+    border-bottom: 1px solid #333;
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-timestamp {
+    color: #858585;
+    margin-right: 10px;
+}
+
+.log-level-info {
+    color: #4EC9B0;
+}
+
+.log-level-warning {
+    color: #F39C12;
+}
+
+.log-level-error {
+    color: #E74C3C;
+}
+
+.badge {
+    font-size: 14px;
+    padding: 8px 12px;
+}
+
+.text-success {
+    color: var(--primary) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #signal-chart {
+        height: 300px;
+    }
+    
+    .stats-card h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Scrollbar personnalisée */
+.log-container::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar {
+    width: 8px;
+}
+
+.log-container::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+.log-container::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+.log-container::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
